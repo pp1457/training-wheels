@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>讀書輔助輪｜Training Wheels — 一張折四格的 A4 紙，學會抓重點就把 AI 關掉</title>
+  <meta name="description" content="一張折四格的 A4 白紙、一枝黑筆、一枝紅筆。不用下載 App、不用抄精美筆記，練到自己抓得住重點，就把 AI 關掉。" />
+  <meta property="og:title" content="讀書輔助輪｜Training Wheels" />
+  <meta property="og:description" content="一張折四格的 A4 紙，學會抓重點就把 AI 關掉。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pp1457.github.io/training-wheels/" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="web-only">
+    <header class="hero container">
+      <p class="badge">短期讀書輔助輪・學會就拆掉</p>
+      <h1>讀書輔助輪 <span>Training Wheels</span></h1>
+      <p class="lead">
+        一張折四格的 A4 白紙、一枝黑筆、一枝紅筆。不用下載 App、不用抄精美筆記，練到自己抓得住重點，就把 AI 關掉。
+      </p>
+
+      <div class="scope-box" aria-label="適用科目範圍">
+        <p class="scope-good"><strong>適合：</strong>生物・歷史・公民・地科（觀念架構）＆ 數學・物理・化學（講義例題）</p>
+        <p class="scope-bad"><strong>不適合：</strong>英文單字語感、直排古文閱讀（這兩科需要不同的工具，別硬套）</p>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#try-now">今晚拿 2 頁試 15 分鐘</a>
+        <button class="btn btn-secondary" id="btn-print-sheet" type="button">列印／存成 A4 四格帶路紙 (PDF)</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Section 1: Paper Demo -->
+      <section class="section" id="demo-section" aria-labelledby="demo-title">
+        <div class="section-head">
+          <h2 id="demo-title">不用想像，折四格的 A4 紙長這樣</h2>
+          <p class="section-sub">
+            拿任何一張空白 A4 廢紙對折再對折，一格對應講義的一個小節（約 2～4 頁）。黑筆寫「蓋上書真正記得的」，紅筆配 <strong>❌ / ★</strong> 標「自己的盲區與考點陷阱」。
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="四格示範範例">
+          <button class="tab-btn is-active" id="tab-flow" type="button" role="tab" aria-selected="true" aria-controls="panel-flow" data-tab="flow">
+            觀念科：機制流程圖
+          </button>
+          <button class="tab-btn" id="tab-matrix" type="button" role="tab" aria-selected="false" aria-controls="panel-matrix" data-tab="matrix">
+            觀念科：十字比較表
+          </button>
+          <button class="tab-btn" id="tab-stem" type="button" role="tab" aria-selected="false" aria-controls="panel-stem" data-tab="stem">
+            數理化：看範例 → 算類題
+          </button>
+        </div>
+
+        <!-- Panel 1: Flow -->
+        <div class="tab-panel is-active" id="panel-flow" role="tabpanel" aria-labelledby="tab-flow">
+          <div class="paper-sheet">
+            <div class="paper-corner-tag">自編高中生物示範｜第 1 格（放大預覽）</div>
+            <div class="quadrant-preview">
+              <div class="quad-top-bar">
+                <span class="cue-label">小節標題：光合作用（讀完 2～3 頁先停 15 秒，蓋上書才動筆）</span>
+              </div>
+
+              <div class="ink-black">
+                <div class="flow-diagram" aria-label="光合作用流程圖">
+                  <div class="flow-node">
+                    <strong>光反應</strong>
+                    <span class="node-note">光能 → 化學能</span>
+                  </div>
+                  <div class="flow-arrow">
+                    <span class="arrow-cond">在類囊體｜需光＋水分解釋出 O₂</span>
+                    <span class="arrow-line" aria-hidden="true">────────►</span>
+                  </div>
+                  <div class="flow-node">
+                    <strong>ATP + NADPH</strong>
+                    <span class="node-note">能量攜帶者</span>
+                  </div>
+                  <div class="flow-arrow">
+                    <span class="arrow-cond">進入葉綠體基質</span>
+                    <span class="arrow-line" aria-hidden="true">────────►</span>
+                  </div>
+                  <div class="flow-node">
+                    <strong>碳反應</strong>
+                    <span class="node-note">固碳合成醣類</span>
+                  </div>
+                </div>
+
+                <div class="stuck-note">
+                  <span class="stuck-q">[?]</span> 溫度過高對哪一階段影響最大？
+                </div>
+              </div>
+
+              <div class="ink-red-notes">
+                <p><span class="mark-x">❌</span> 誤以為碳反應在黑暗中才進行 → 其實需仰賴光反應產物，有光時才持續運作</p>
+                <p><span class="mark-star">★</span> <strong>[?]</strong> 翻書補洞：碳反應靠酵素催化 → 超過最適溫度酵素變性失活（圖表橫軸常考！）</p>
+              </div>
+            </div>
+            <p class="paper-tip">小提醒：用 <strong>❌ / ★</strong> 記號搭配紅筆，就算晚上房間是暖黃檯燈、或用黑白列印，也能一眼分出原本寫的跟後來補的。</p>
+          </div>
+        </div>
+
+        <!-- Panel 2: Matrix -->
+        <div class="tab-panel" id="panel-matrix" role="tabpanel" aria-labelledby="tab-matrix" hidden>
+          <div class="paper-sheet">
+            <div class="paper-corner-tag">自編高中生物示範｜第 2 格（放大預覽）</div>
+            <div class="quadrant-preview">
+              <div class="quad-top-bar">
+                <span class="cue-label">小節標題：細胞分裂比較（有絲分裂 vs. 減數分裂）</span>
+              </div>
+              <p class="matrix-intro">遇到「分類、制度對比、名詞比較」不要硬畫因果箭頭（會變成一團亂麻），直接蓋上書畫十字矩陣表：</p>
+
+              <div class="table-wrap">
+                <table class="matrix-table">
+                  <thead>
+                    <tr>
+                      <th>比較項目</th>
+                      <th>有絲分裂</th>
+                      <th>減數分裂</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>分裂次數</td>
+                      <td>1 次（產生 2 顆細胞）</td>
+                      <td>2 次（產生 4 顆細胞）</td>
+                    </tr>
+                    <tr>
+                      <td>同源染色體行為</td>
+                      <td>不聯會、不配對分離</td>
+                      <td>
+                        第一次配對後分離
+                        <span class="inline-red"><span class="mark-star">★</span> 聯會與互換只出現在減數分裂第一階段前期</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>子細胞染色體套數</td>
+                      <td>維持雙套 (2n)</td>
+                      <td>
+                        減半為單套 (n)
+                        <span class="inline-red"><span class="mark-x">❌</span> 差點寫成「第二次才減半」→ 其實第一次分裂結束套數就變 n 了！</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: STEM -->
+        <div class="tab-panel" id="panel-stem" role="tabpanel" aria-labelledby="tab-stem" hidden>
+          <div class="paper-sheet">
+            <div class="paper-corner-tag">自編高中物理示範｜第 3 格（放大預覽）</div>
+            <div class="quadrant-preview">
+              <div class="quad-top-bar">
+                <span class="cue-label">小節標題：粗糙斜面滑塊</span>
+              </div>
+              <p class="stem-callout">
+                新手第一次遇到新題型不要直接遮範例硬猜！先打開看懂左邊「範例」圈出觸發條件，再蓋住範例，把右邊「類題」完整列式並親手算到最後數字（台灣考試禁計算機，跳過手算必死在化簡與單位）。
+              </p>
+
+              <div class="stem-step">
+                <span class="step-pill">Step 0｜看範例圈觸發</span>
+                <p>題目寫「恰開始下滑」 ➔ 紅筆圈起來：最大靜摩擦力 <code>f_s,max = μ_s N</code></p>
+              </div>
+
+              <div class="stem-layout">
+                <div class="stem-fbd" aria-label="粗糙斜面滑塊受力簡圖">
+                  <svg viewBox="0 0 220 140" role="img" aria-label="斜面與滑塊受力方向示意圖">
+                    <!-- Slope -->
+                    <polygon points="20,120 195,120 195,40" fill="#f3efe8" stroke="#1c1b18" stroke-width="2" />
+                    <text x="58" y="114" font-size="11" fill="#1c1b18">θ</text>
+                    <!-- Block rotated along slope -->
+                    <g transform="translate(122,73) rotate(-24.6)">
+                      <rect x="-20" y="-22" width="40" height="22" fill="#ffffff" stroke="#1c1b18" stroke-width="2" />
+                      <!-- Normal force -->
+                      <line x1="0" y1="-11" x2="0" y2="-48" stroke="#1c1b18" stroke-width="2" />
+                      <polygon points="0,-54 -4,-45 4,-45" fill="#1c1b18" />
+                      <text x="6" y="-44" font-size="11" fill="#1c1b18" font-weight="bold">N</text>
+                      <!-- Friction force up-slope -->
+                      <line x1="0" y1="-11" x2="40" y2="-11" stroke="#1c1b18" stroke-width="2" />
+                      <polygon points="46,-11 37,-15 37,-7" fill="#1c1b18" />
+                      <text x="27" y="-17" font-size="10" fill="#1c1b18">f_k</text>
+                    </g>
+                    <!-- Gravity straight down -->
+                    <line x1="118" y1="64" x2="118" y2="108" stroke="#1c1b18" stroke-width="2" />
+                    <polygon points="118,114 114,105 122,105" fill="#1c1b18" />
+                    <text x="124" y="102" font-size="11" fill="#1c1b18" font-weight="bold">mg</text>
+                  </svg>
+                </div>
+
+                <div class="ink-black stem-calc">
+                  <p class="calc-label">黑筆盲算類題</p>
+                  <p>1. 重力拆解：平行斜面 <code>mg sinθ</code>、垂直斜面 <code>mg cosθ</code></p>
+                  <p>2. 正向力：<code>N = mg cosθ</code></p>
+                  <p>3. 動摩擦：<code>f_k = μ_k N</code></p>
+                  <p>4. 沿斜面列式算到底：</p>
+                  <div class="eq-box">
+                    mg sinθ - μ_k mg cosθ = ma<br />
+                    <span class="eq-arrow">➔ 把未知質量 m 約掉！</span><br />
+                    <strong>a = g(sinθ - μ_k cosθ)</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ink-red-notes">
+                <p><span class="mark-star">★</span> <strong>紅筆變形自問：</strong>若題目把「加速下滑」改成「等速下滑」 ➔ <code>a = 0</code>，直接解得 <code>μ_k = tanθ</code></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Tonight 15-min Micro Challenge -->
+      <section class="section" id="try-now" aria-labelledby="try-title">
+        <div class="section-head">
+          <h2 id="try-title">今晚 15 分鐘微挑戰</h2>
+          <p class="section-sub">選你現在手邊那科，跟著走完 1 格就好，不用一次改掉所有讀書習慣。</p>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="切換科目模式">
+          <button class="mode-btn is-active" id="mode-concept" type="button" data-mode="concept" aria-pressed="true">
+            觀念記憶科
+          </button>
+          <button class="mode-btn" id="mode-stem" type="button" data-mode="stem" aria-pressed="false">
+            數理化解題科
+          </button>
+        </div>
+
+        <ol class="steps-grid" id="steps-list" aria-live="polite"></ol>
+
+        <!-- Embedded Focus Timer -->
+        <div class="timer-card" aria-label="盲測倒數計時器">
+          <div class="timer-top">
+            <div>
+              <p class="timer-kicker">內建計時器（不用切去手機時鐘，少滑一次通知）</p>
+              <p class="timer-phase" id="timer-phase">準備好就把書放在手邊，按下去開始。</p>
+            </div>
+            <label class="mute-toggle">
+              <input type="checkbox" id="timer-mute" />
+              <span>靜音</span>
+            </label>
+          </div>
+
+          <div class="timer-display" id="timer-display" aria-live="polite">01:45</div>
+          <div class="timer-bar-track" aria-hidden="true">
+            <div class="timer-bar-fill" id="timer-bar-fill"></div>
+          </div>
+
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="btn-start-full" type="button">開始：15 秒沉澱 ➔ 90 秒闔書盲測</button>
+            <button class="btn btn-secondary" id="btn-start-90" type="button">直接倒數 90 秒</button>
+            <button class="btn btn-ghost" id="btn-pause" type="button" disabled>暫停</button>
+            <button class="btn btn-ghost" id="btn-reset" type="button">重設</button>
+          </div>
+        </div>
+
+        <!-- Offline 3-Question Self-Audit -->
+        <div class="checklist-card">
+          <div class="checklist-head">
+            <h3>純紙筆「紅筆自檢 3 問」</h3>
+            <button class="btn-link" id="btn-reset-checks" type="button">清除勾選</button>
+          </div>
+          <p class="checklist-sub">晚自習、圖書館或不想碰手機時，只靠這 3 題就完整閉環。</p>
+          <div class="checklist-items" id="checklist-items"></div>
+        </div>
+      </section>
+
+      <!-- Section 3: Optional AI Coach -->
+      <section class="section" id="ai-coach" aria-labelledby="ai-title">
+        <div class="section-head">
+          <h2 id="ai-title">選配外掛：一鍵複製 AI 抽考教練指令</h2>
+          <p class="section-sub">
+            晚自習或沒手機時，靠上面的「紅筆自檢 3 問」或跟同學互考 2 分鐘就夠了。只有在家讀書想找人突襲抽考、或卡關看不懂時才用 AI。
+          </p>
+        </div>
+
+        <div class="photo-tip">
+          <strong>省額度・免設定拍法：</strong>
+          不用一次掃描整章 15 頁 PDF！只要把「你畫的那一格」擺在「講義那一頁」旁邊，<strong>同框拍 1 張照片</strong>，傳給免費版 ChatGPT / Gemini / Claude 並貼上指令即可（1 次只耗 1 張圖額度）。
+        </div>
+
+        <div class="prompt-controls">
+          <div class="control-group">
+            <span class="control-label">科目模式</span>
+            <div class="pill-row" role="group" aria-label="AI 指令科目模式">
+              <button class="pill-btn is-active" type="button" data-prompt-subject="concept" aria-pressed="true">觀念科（生物／歷史／公民／地科）</button>
+              <button class="pill-btn" type="button" data-prompt-subject="stem" aria-pressed="false">數理化（講義範例＋類題）</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">輔助輪階段</span>
+            <div class="pill-row" role="group" aria-label="AI 輔助輪階段">
+              <button class="pill-btn is-active" type="button" data-prompt-level="lv1" aria-pressed="true">Lv.1 新手期（抓漏＋突襲 1 題）</button>
+              <button class="pill-btn" type="button" data-prompt-level="lv2" aria-pressed="false">Lv.2 轉移期（評分我的紅筆自檢）</button>
+              <button class="pill-btn" type="button" data-prompt-level="lv3" aria-pressed="false">Lv.3 畢業路考（整章 3 題陷阱）</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <pre id="prompt-output" aria-label="可複製的 AI 抽考教練指令"></pre>
+        </div>
+
+        <div class="copy-row">
+          <button class="btn btn-primary btn-copy" id="btn-copy-prompt" type="button">一鍵複製這段指令</button>
+          <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- Section 4: Fading & Science -->
+      <section class="section" id="about-science" aria-labelledby="about-title">
+        <div class="section-head">
+          <h2 id="about-title">怎麼拆掉輔助輪？</h2>
+        </div>
+
+        <div class="fading-grid">
+          <div class="fading-card">
+            <span class="fading-tag">Lv.1 新手期</span>
+            <h3>靠 AI 抓盲點</h3>
+            <p>前幾次先讓 AI 示範「什麼叫漏前提、什麼叫段考細節陷阱」，校準你看書時的雷達。</p>
+          </div>
+          <div class="fading-card">
+            <span class="fading-tag">Lv.2 轉移期</span>
+            <h3>先紅筆自檢，AI 只審雷達</h3>
+            <p>蓋上書畫完後，先自己翻書用 <strong>❌ / ★</strong> 抓漏，再拍給 AI 確認你的自檢漏了哪裡。</p>
+          </div>
+          <div class="fading-card">
+            <span class="fading-tag">Lv.3 畢業期</span>
+            <h3>全紙本獨立飛行</h3>
+            <p>整章四格都離線完成，只在最後拍一張考 3 題跨小節陷阱。順了，就把這個網頁關掉。</p>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <details class="accordion">
+            <summary>教室／晚自習禁用手機？「同桌 2 分鐘互考法」（給老師與無手機環境）</summary>
+            <div class="accordion-body">
+              <p>這套方法不需要任何設備也能在課堂 100% 跑完：</p>
+              <ol>
+                <li>發給全班一人一張印好的四格紙（點頁首「列印／存成 A4 四格帶路紙」即可），或拿空白 A4 紙折兩折。</li>
+                <li>用剛教完的 2～3 頁課文，計時 15 秒合書沉澱 → 90 秒黑筆輸出（機制畫條件箭頭，對比畫十字表）。</li>
+                <li><strong>同桌交換：</strong>把你的四格紙推給隔壁同學，請他<strong>打開課本對照</strong>，幫你找「1 個沒寫到的前提條件」或「1 個角落圖表／例外」直接口頭考你。</li>
+                <li>拿回紙張，用紅筆補上 <strong>❌ / ★</strong>，最後 2 分鐘老師帶大家看彼此畫得最多的 <code>[?]</code>。</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="accordion">
+            <summary>這套流程背後的認知科學文獻（與我們踩過的坑）</summary>
+            <div class="accordion-body">
+              <ul class="ref-list">
+                <li><strong>Dunlosky et al. (2013)：</strong>在 10 種常見讀書法中，唯有「提取練習」與「分散練習」拿到最高效用評級；重讀、畫螢光筆與未受訓的摘要皆為低效策略。</li>
+                <li><strong>Karpicke &amp; Blunt (2011) / Blunt &amp; Karpicke (2014)：</strong>開書畫精美心智圖效果遠遜於自由回憶；但一旦改成「蓋上書憑記憶畫關係圖（Retrieval-Based Concept Mapping）」，就能兼得結構化與提取練習的好處。</li>
+                <li><strong>Kornell, Hays, &amp; Bjork (2009) vs. Butterfield &amp; Metcalfe (2001)：</strong>我們刻意區分了兩件事——想不起來畫 <code>[?]</code> 前先猜測，靠的是「提取失敗促進後續編碼（Unsuccessful Retrieval）」；而「高信心犯錯（<strong>❌</strong>）對答案發現竟然錯了」，才會觸發強烈的「超修正效應（Hypercorrection Effect）」。</li>
+                <li><strong>Sweller &amp; Renkl（Worked Examples &amp; Fading）：</strong>新手第一次面對新題型硬遮詳解會造成工作記憶過載，所以數理化改採「看懂範例圈觸發 → 遮範例完整算類題到底」。</li>
+                <li><strong>Kauffman &amp; Kiewra (2010)：</strong>比較型知識用「十字矩陣表（Matrix Organizer）」效果遠優於把所有東西硬連成箭頭圖。</li>
+                <li><strong>Lipko &amp; Dunlosky (2009)：</strong>中學生自己翻書對答案常過度自信、抓不到漏寫，因此需要具體的「紅筆自檢 3 問」核對標準來校準自我評估。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer container">
+      <p><strong>CC BY 4.0 開源分享</strong> — 歡迎任何學生、老師、家教或創作者直接列印、改編或分享，不需另行詢問授權。</p>
+      <p class="footer-links">
+        <a href="https://github.com/pp1457/training-wheels" target="_blank" rel="noopener noreferrer">GitHub 原始碼</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Print-only 1-page A4 4-quadrant worksheet -->
+  <section id="print-worksheet" class="print-only" aria-hidden="true">
+    <div class="print-grid">
+      <div class="print-quad">
+        <div class="print-top">
+          <div class="print-title-line">1. 小節標題：＿＿＿＿＿＿＿＿＿＿＿＿＿＿</div>
+          <div class="print-hint">讀完停 15 秒 → 蓋上書黑筆 90 秒：機制畫條件箭頭／對比畫十字表／數理化遮範例算類題</div>
+        </div>
+        <div class="print-blank"></div>
+        <div class="print-bottom">紅筆自檢：❌ 修正高信心錯誤　★ 補漏掉條件／圖表座標／改條件變形　｜　考前遮住重默：[ ]</div>
+      </div>
+
+      <div class="print-quad">
+        <div class="print-top">
+          <div class="print-title-line">2. 小節標題：＿＿＿＿＿＿＿＿＿＿＿＿＿＿</div>
+          <div class="print-hint">讀完停 15 秒 → 蓋上書黑筆 90 秒：機制畫條件箭頭／對比畫十字表／數理化遮範例算類題</div>
+        </div>
+        <div class="print-blank"></div>
+        <div class="print-bottom">紅筆自檢：❌ 修正高信心錯誤　★ 補漏掉條件／圖表座標／改條件變形　｜　考前遮住重默：[ ]</div>
+      </div>
+
+      <div class="print-quad">
+        <div class="print-top">
+          <div class="print-title-line">3. 小節標題：＿＿＿＿＿＿＿＿＿＿＿＿＿＿</div>
+          <div class="print-hint">讀完停 15 秒 → 蓋上書黑筆 90 秒：機制畫條件箭頭／對比畫十字表／數理化遮範例算類題</div>
+        </div>
+        <div class="print-blank"></div>
+        <div class="print-bottom">紅筆自檢：❌ 修正高信心錯誤　★ 補漏掉條件／圖表座標／改條件變形　｜　考前遮住重默：[ ]</div>
+      </div>
+
+      <div class="print-quad">
+        <div class="print-top">
+          <div class="print-title-line">4. 小節標題：＿＿＿＿＿＿＿＿＿＿＿＿＿＿</div>
+          <div class="print-hint">讀完停 15 秒 → 蓋上書黑筆 90 秒：機制畫條件箭頭／對比畫十字表／數理化遮範例算類題</div>
+        </div>
+        <div class="print-blank"></div>
+        <div class="print-bottom">紅筆自檢：❌ 修正高信心錯誤　★ 補漏掉條件／圖表座標／改條件變形　｜　考前遮住重默：[ ]</div>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
