@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>讀書輔助輪｜Training Wheels</title>
-  <meta name="description" content="課本蓋起來還講得出來的，才是真的會了。讀完四頁闔上書講 90 秒，抓出觀念盲點與段考常考例外。" />
+  <meta name="description" content="蓋上課本講得出來，才算搞懂。讀完四頁開口講 90 秒，馬上知道哪裡還卡關。" />
   <meta property="og:title" content="讀書輔助輪｜Training Wheels" />
-  <meta property="og:description" content="課本蓋起來還講得出來的，才是真的會了。" />
+  <meta property="og:description" content="蓋上課本講得出來，才算搞懂。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pp1457.github.io/training-wheels/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,32 +19,32 @@
     <!-- Section 1: Asymmetric Hero -->
     <section id="hero" class="section hero-grid" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">課本蓋起來還講得出來的，才是真的會了。</h1>
+        <h1 id="hero-title">蓋上課本講得出來，才算搞懂</h1>
         <p class="hero-desc">
-          盯著螢光筆畫線看得很順，只是大腦認得那些字而已。讀完四頁先把書闔上，試著開口講 90 秒，卡住的地方才是考場上會掉分的破洞。
+          畫滿螢光筆看得很順，通常只是眼熟而已。讀完四頁先把書蓋起來，開口講 90 秒，馬上知道哪裡還沒搞懂。
         </p>
-        <button id="hero-cta" class="btn-primary" type="button">開始 90 秒盲測練習</button>
+        <button id="hero-cta" class="btn-primary" type="button">試講 90 秒</button>
       </div>
 
-      <div class="recorder-card" id="recorder-card" aria-label="90 秒闔書錄音體驗">
+      <div class="recorder-card" id="recorder-card" aria-label="90 秒口述計時與錄音">
         <div class="rec-status-row">
           <span class="rec-dot" id="rec-dot" aria-hidden="true"></span>
-          <span class="rec-status" id="rec-status">先把課本蓋上，準備好再按</span>
+          <span class="rec-status" id="rec-status">先把課本蓋上，準備好就開始</span>
         </div>
 
         <div class="rec-timer" id="rec-timer" aria-live="polite">01:30</div>
 
         <canvas id="waveform-canvas" width="320" height="44" aria-label="錄音音量波形"></canvas>
 
-        <button id="btn-record" class="btn-record" type="button">按下開始錄音</button>
+        <button id="btn-record" class="btn-record" type="button">開始錄音</button>
 
         <div class="rec-after" id="rec-after" hidden>
           <audio id="rec-audio" hidden></audio>
           <div class="rec-actions">
-            <button id="btn-play" class="text-action" type="button">重聽剛剛講的</button>
-            <a id="btn-download" class="text-action" download="blind-recall-90s.webm" hidden>下載音檔</a>
-            <button id="btn-copy-prompt" class="text-action" type="button">複製批改指令</button>
-            <button id="btn-reset" class="text-action" type="button">重練一次</button>
+            <button id="btn-play" class="text-action" type="button">重聽錄音</button>
+            <a id="btn-download" class="text-action" download="blind-recall-90s.webm" hidden>存成音檔</a>
+            <button id="btn-copy-prompt" class="text-action" type="button">複製對答案指令</button>
+            <button id="btn-reset" class="text-action" type="button">重來一次</button>
           </div>
           <p id="rec-hint" class="rec-hint" role="status" aria-live="polite"></p>
         </div>
@@ -53,27 +53,27 @@
 
     <!-- Section 2: 1-2-3 Vertical Timeline -->
     <section id="workflow" class="section" aria-labelledby="workflow-title">
-      <h2 id="workflow-title">怎麼練最有效</h2>
+      <h2 id="workflow-title">三個步驟就夠了</h2>
       <ol class="timeline">
         <li class="timeline-item">
           <span class="timeline-num" aria-hidden="true">01</span>
           <div class="timeline-body">
-            <h3 class="timeline-title">讀完四頁紙本，先別急著抄筆記</h3>
-            <p class="timeline-desc">專心把一小節看完就好，手機放旁邊。邊看邊抄只會變成抄書工，大腦根本沒在消化。</p>
+            <h3 class="timeline-title">讀完四頁課本，先別動筆抄</h3>
+            <p class="timeline-desc">手機放旁邊，專心把一小節看完。邊看邊抄只是在練字，腦袋根本沒在記。</p>
           </div>
         </li>
         <li class="timeline-item">
           <span class="timeline-num" aria-hidden="true">02</span>
           <div class="timeline-body">
-            <h3 class="timeline-title">闔上課本，用 90 秒講出骨架</h3>
-            <p class="timeline-desc">假裝在教隔壁同學，講出這四頁的因果或成立條件。卡住想不起來先硬想十秒，千萬別偷翻書。</p>
+            <h3 class="timeline-title">蓋上書，開口講 90 秒</h3>
+            <p class="timeline-desc">當作在教隔壁同學，把剛才那四頁在幹嘛講出來。中途卡關先硬想十秒，別馬上翻書。</p>
           </div>
         </li>
         <li class="timeline-item">
           <span class="timeline-num" aria-hidden="true">03</span>
           <div class="timeline-body">
-            <h3 class="timeline-title">翻書對答案，只補漏掉的考點</h3>
-            <p class="timeline-desc">重聽剛才卡住的段落，或拍下課本對照，把漏掉的前提跟段考常考例外補在書角就收工。</p>
+            <h3 class="timeline-title">翻開課本，只補漏講那幾句</h3>
+            <p class="timeline-desc">重聽剛才卡關那段，或拍課本請 AI 幫忙抓漏。把少講的前提跟常考例外補在書角就收工。</p>
           </div>
         </li>
       </ol>
@@ -82,7 +82,7 @@
     <!-- Section 3: Clean Comparison -->
     <section id="preview" class="section section-last" aria-labelledby="preview-title">
       <div class="preview-head">
-        <h2 id="preview-title">講完之後，這樣抓破洞</h2>
+        <h2 id="preview-title">講完怎麼抓漏</h2>
         <div class="subject-switch" role="tablist" aria-label="預覽科目">
           <button type="button" class="subject-tab is-active" data-sample="bio" role="tab" aria-selected="true">高中生物</button>
           <span class="divider-slash" aria-hidden="true">/</span>
@@ -92,17 +92,17 @@
 
       <div class="exam-sheet" aria-live="polite">
         <div class="sheet-col">
-          <p class="sheet-label">你剛剛講出的重點</p>
+          <p class="sheet-label">你蓋上書講了這些</p>
           <p class="sheet-transcript" id="sample-transcript"></p>
         </div>
 
         <div class="sheet-col sheet-feedback">
           <div class="feedback-item">
-            <p class="sheet-label">抓出的 1 個觀念盲點</p>
+            <p class="sheet-label">抓出 1 個觀念盲點</p>
             <p class="sheet-note" id="sample-blindspot"></p>
           </div>
           <div class="feedback-item">
-            <p class="sheet-label">補上的 1 題段考常考例外</p>
+            <p class="sheet-label">追問 1 題段考常考例外</p>
             <p class="sheet-note" id="sample-exception"></p>
           </div>
         </div>
@@ -111,7 +111,7 @@
   </main>
 
   <footer class="colophon page-container">
-    <p>讀書輔助輪 Training Wheels — 練到自己看書會抓重點了，就把這個網頁關掉。</p>
+    <p>讀書輔助輪 Training Wheels — 練到看書自己抓得出重點，就把這個網頁關掉。</p>
   </footer>
 
   <script src="app.js"></script>

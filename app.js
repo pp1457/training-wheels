@@ -10,28 +10,28 @@
   const SAMPLES = {
     bio: {
       transcript:
-        "「這一節講光合作用分兩步，光反應在葉綠體照光把水分解產生氧氣跟 ATP；再來碳反應不用照光，所以在晚上把二氧化碳合成葡萄糖，而且溫度越高反應就會越快。」",
+        "「光合作用分兩步。光反應在葉綠體照光，把水分解出氧氣跟 ATP。碳反應不用照光，所以是晚上把二氧化碳做成葡萄糖，而且溫度越高反應越快。」",
       blindspot:
-        "你把碳反應講成「在晚上進行」了。它雖然不直接照光，但必須消耗光反應剛做好的 ATP 與 NADPH，沒有光就斷料，所以白天有光時才會持續運作。",
+        "你把碳反應講成「晚上才做」了。它雖然不直接照光，但要吃光反應剛做好的 ATP 跟 NADPH；一沒光就斷料，所以白天有光才會一直跑。",
       exception:
-        "課本右下角的溫度曲線圖沒提到：碳反應靠酵素催化，超過約 40°C 酵素會變性失活。如果考題問「把溫度從 35°C 拉高到 55°C 產氧與固碳速率怎麼變」，答案是驟降而不是變快。"
+        "課本右下角那張溫度曲線圖你沒提：碳反應靠酵素幫忙，超過 40°C 酵素就壞了。如果題目把溫度從 35°C 拉到 55°C，固碳速率會變快還是直接掉下來？"
     },
     phys: {
       transcript:
-        "「動量守恆就是兩個東西撞在一起的時候，撞之前的總動量 mv 加起來，一定會等於撞完之後的總動量。不管怎麼撞、有沒有爆炸，只要列 m₁v₁ + m₂v₂ 就會對。」",
+        "「動量守恆就是兩個東西互撞時，撞前 mv 加起來一定等於撞後 mv 加起來。不管怎麼撞或半路爆炸，直接列 m₁v₁ + m₂v₂ 就會對。」",
       blindspot:
-        "漏了最重要的成立前提：「系統所受外力總和為零」。如果滑塊在粗糙桌面上慢慢滑撞、或撞擊過程有外力持續推它，總動量就不會守恆。",
+        "你漏掉成立條件：「系統不受外力，或外力剛好抵銷」。要是滑塊在粗糙桌面上慢慢磨過去互撞，動量根本不會守恆。",
       exception:
-        "段考很愛考「單一方向守恆」的例外：例如砲彈在空中最高點水平炸開，鉛直方向有重力（外力不為零），只有「水平方向」動量守恆。遇到斜向拋射爆炸題還會一樣嗎？"
+        "段考很愛考「只有一邊守恆」：砲彈飛到最高點炸開時，上下方向有重力拉著，只有水平方向動量守恆。如果改成斜向飛到一半炸開，鉛直方向能列動量守恆嗎？"
     }
   };
 
   const REVIEW_PROMPT = [
-    "請當我的讀書對答案夥伴。我剛剛把課本蓋起來，用 90 秒口述了這四頁的重點。",
-    "等一下我會附上課本頁面照片和我的口述內容（或逐字稿）。",
-    "請不要幫我寫整篇摘要，只回我這兩件事：",
-    "1. 抓出 1 個最關鍵的觀念盲點（或我漏掉的成立前提）。",
-    "2. 補上 1 題段考常考的例外或圖表陷阱，直接問我先不要給答案。"
+    "我剛讀完四頁課本，把書蓋起來講了 90 秒。",
+    "等一下我會傳課本照片，還有我剛講的內容（音檔或文字）。",
+    "不用幫我整理長篇筆記，只告訴我兩件事就好：",
+    "1. 抓出 1 個我講錯或漏掉的關鍵前提。",
+    "2. 挑 1 個課本裡段考很愛考的圖表細節或例外直接問我，先別給答案。"
   ].join("\n");
 
   // -----------------------------
@@ -189,7 +189,7 @@
     isRecording = false;
     stopAnimationLoop();
     recorderCard.classList.remove("is-recording");
-    btnRecord.textContent = "再錄一次 90 秒";
+    btnRecord.textContent = "再講一次";
     recTimer.textContent = autoEnded ? "00:00" : recTimer.textContent;
 
     if (mediaRecorder && mediaRecorder.state !== "inactive") {
@@ -209,14 +209,14 @@
 
     if (timerOnlyMode) {
       recStatus.textContent = autoEnded
-        ? "時間到，翻開課本對照剛剛漏掉的地方"
-        : "已停止計時，翻開課本對照看看";
+        ? "時間到，翻開課本對答案吧"
+        : "停好了，翻開課本對答案吧";
       btnPlay.hidden = true;
       btnDownload.hidden = true;
     } else {
       recStatus.textContent = autoEnded
-        ? "90 秒到，重聽剛剛卡住的地方吧"
-        : "已停止錄音，重聽剛剛卡住的地方吧";
+        ? "時間到，重聽看看剛剛哪裡卡關"
+        : "停好了，重聽看看剛剛哪裡卡關";
       btnPlay.hidden = false;
     }
 
@@ -260,7 +260,7 @@
     if (isRecording) return;
 
     recAudio.pause();
-    btnPlay.textContent = "重聽剛剛講的";
+    btnPlay.textContent = "重聽錄音";
     revokeAudioUrl();
     recordedChunks = [];
     recAfter.hidden = true;
@@ -318,22 +318,22 @@
         }
 
         mediaRecorder.start();
-        recStatus.textContent = "錄音中，照自己的話講就好";
+        recStatus.textContent = "錄音中，像教同學一樣講出來";
       } catch (_) {
         cleanupMediaTracks();
         timerOnlyMode = true;
-        recStatus.textContent = "未開啟麥克風・90 秒盲測計時中";
+        recStatus.textContent = "沒開麥克風，直接計時 90 秒";
       }
     } else {
       timerOnlyMode = true;
-      recStatus.textContent = "未開啟麥克風・90 秒盲測計時中";
+      recStatus.textContent = "沒開麥克風，直接計時 90 秒";
     }
 
     isRecording = true;
     endTimeMs = Date.now() + DURATION_MS;
     recTimer.textContent = "01:30";
     recorderCard.classList.add("is-recording");
-    btnRecord.textContent = "先講到這裡，停止";
+    btnRecord.textContent = "講完了，停";
     rafId = requestAnimationFrame(tick);
   }
 
@@ -352,13 +352,13 @@
       }
     }
     recAudio.pause();
-    btnPlay.textContent = "重聽剛剛講的";
+    btnPlay.textContent = "重聽錄音";
     revokeAudioUrl();
     timerOnlyMode = false;
     recorderCard.classList.remove("is-recording");
     recTimer.textContent = "01:30";
-    recStatus.textContent = "先把課本蓋上，準備好再按";
-    btnRecord.textContent = "按下開始錄音";
+    recStatus.textContent = "先把課本蓋上，準備好就開始";
+    btnRecord.textContent = "開始錄音";
     recAfter.hidden = true;
     recHint.textContent = "";
     for (let i = 0; i < BAR_COUNT; i += 1) {
@@ -391,17 +391,17 @@
     if (!audioUrl) return;
     if (recAudio.paused) {
       recAudio.play().catch(() => {
-        recHint.textContent = "瀏覽器暫時無法播放音檔，可以點旁邊下載來聽。";
+        recHint.textContent = "瀏覽器播不了音檔，點旁邊存成音檔就能聽。";
       });
-      btnPlay.textContent = "暫停播放";
+      btnPlay.textContent = "暫停";
     } else {
       recAudio.pause();
-      btnPlay.textContent = "重聽剛剛講的";
+      btnPlay.textContent = "重聽錄音";
     }
   });
 
   recAudio.addEventListener("ended", () => {
-    btnPlay.textContent = "重聽剛剛講的";
+    btnPlay.textContent = "重聽錄音";
   });
 
   function fallbackCopy(text) {
@@ -437,8 +437,8 @@
       copied = fallbackCopy(REVIEW_PROMPT);
     }
     recHint.textContent = copied
-      ? "已複製批改指令，打開 ChatGPT 或 Gemini 貼上並附上課本頁面即可。"
-      : "無法自動複製，請改用長按選取文字。";
+      ? "指令複製好了。貼到 ChatGPT 或 Gemini，再傳課本照片就行。"
+      : "瀏覽器擋住自動複製，請手動複製。";
   });
 
   btnReset.addEventListener("click", resetSession);
