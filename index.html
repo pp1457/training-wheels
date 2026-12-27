@@ -12,9 +12,6 @@
   <meta property="og:image" content="https://pp1457.github.io/training-wheels/assets/textbook-annotated.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FAF9F5' stroke='%23E4E1D6' stroke-width='4'/%3E%3Cline x1='18' y1='22' x2='46' y2='22' stroke='%231C1B18' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='18' y1='34' x2='38' y2='34' stroke='%232F5D50' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='42' r='6' fill='%23B54932'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -35,13 +32,27 @@
     <!-- Section 2: 4 Steps -->
     <section id="steps" class="section" aria-labelledby="steps-title">
       <h2 id="steps-title">四個步驟</h2>
-      <p class="section-intro">底下先用課文多的科目示範；數學、物理、化學直接看後面的「看懂例題 → 遮解答算類似題」。</p>
+      <p class="section-intro">底下先用課文多的科目示範；數學、物理、化學直接看後面的<a href="#stem" class="inline-link">「看懂例題 → 遮解答算類似題」</a>。</p>
       <ol class="timeline">
         <li class="timeline-item">
           <span class="timeline-num" aria-hidden="true">01</span>
           <div class="timeline-body">
             <h3 class="timeline-title">讀一小節（約 2～4 頁），順手標出 1、2、3、4 跟重點</h3>
-            <p class="timeline-desc">順著課本原本的小標題讀。並列名詞、原因或步驟用筆畫線標上 1、2、3、4；把「但、僅在、除了⋯之外」這類條件句，還有配圖的關鍵變化，用單色螢光筆畫出來。</p>
+            <p class="timeline-desc">順著課本原本的小標題讀。並列名詞、原因或步驟用筆畫線標上 1、2、3、4；把「但、僅在、除了⋯之外」這類條件句、關鍵因果，還有配圖的關鍵變化，用單色螢光筆畫出來。</p>
+            <figure class="step-figure">
+              <p class="example-meta">國中・高中生物｜2-2 影響光合作用速率的因子（點圖看原圖）</p>
+              <a href="assets/textbook-annotated.jpg" target="_blank" rel="noopener" class="photo-link">
+                <img
+                  src="assets/textbook-annotated.jpg"
+                  width="1152"
+                  height="864"
+                  alt="課本標記示範照片：以原子筆標出 1～4 四個因子，再以單色淡黃螢光筆搭配 (1)、(2) 對應飽和不再上升（圖 2-6）與超過 40°C 驟降（圖 2-7）"
+                  class="textbook-photo"
+                  loading="lazy"
+                />
+              </a>
+              <figcaption class="tb-legend">紅筆標 1～4 數項目；螢光筆畫關鍵變化，有配圖時再用 (1)、(2) 對應。</figcaption>
+            </figure>
             <details class="prompt-drawer">
               <summary class="prompt-drawer-summary">
                 <span class="prompt-drawer-label">剛開始不知道怎麼標？請 AI 幫你抓重點</span>
@@ -53,6 +64,7 @@
                   <button class="btn-secondary btn-copy" type="button" data-copy-target="prompt-mark">複製指令</button>
                 </div>
                 <pre class="prompt-text" id="prompt-mark">上面是我拍的課本內頁。不要幫我寫懶人包摘要，我想自己動手標重點、練到以後看得出來。
+如果沒看到照片，請先提醒我上傳，不要憑印象回答。
 看不清楚的字或圖表請直接標註「看不清楚」，不要自己猜。
 
 請先看這頁有沒有畫過記號：
@@ -61,6 +73,7 @@
   2. 哪幾句轉折條件、例外或關鍵因果值得用單色螢光筆畫出來（只引用原句開頭前 5 個字讓我找得到位置，不要整段重抄）。
   3. 旁邊的配圖或小字補充，哪個轉折點或重點容易被漏掉。
 - 如果我已經自己畫過重點，只簡短告訴我兩件事：哪裡多畫了不重要的細節、哪裡漏標了前提或配圖重點。</pre>
+                <p class="ai-disclaimer">提醒：AI 偶爾會看錯字或漏看配圖，它列的重點要在課本找得到原句才算數。</p>
               </div>
             </details>
           </div>
@@ -77,6 +90,20 @@
           <div class="timeline-body">
             <h3 class="timeline-title">翻開課本對答案，只針對漏掉的段落補測（最多 2 次）</h3>
             <p class="timeline-desc">這一步確認有沒有「讀進去」。對照剛標的數字跟畫線處，把想反或漏掉的重點在課本打個星號（草稿對完就能丟）。還有遺漏就重看那幾段再蓋書試一次；同一節最多補測 2 次，還是漏的留給隔天再抓。</p>
+            <figure class="step-figure">
+              <p class="example-meta">國中・高中生物｜蓋書草稿對照（承接步驟 01 課本）</p>
+              <a href="assets/example-bio.jpg" target="_blank" rel="noopener" class="photo-link">
+                <img
+                  src="assets/example-bio.jpg"
+                  width="1152"
+                  height="864"
+                  alt="國中・高中生物草稿示範：黑筆憑記憶列出光合作用四個因子與兩條曲線，紅筆補上漏掉的水分並修正超過 40°C 酵素失活驟降"
+                  class="example-photo"
+                  loading="lazy"
+                />
+              </a>
+              <figcaption class="example-caption">黑筆＝蓋書寫出的草稿，紅筆＝翻書對照後補漏。</figcaption>
+            </figure>
             <details class="prompt-drawer">
               <summary class="prompt-drawer-summary">
                 <span class="prompt-drawer-label">怕自己對答案放水？請 AI 幫你抓漏（觀念科）</span>
@@ -88,12 +115,14 @@
                   <button class="btn-secondary btn-copy" type="button" data-copy-target="prompt-concept">複製指令</button>
                 </div>
                 <pre class="prompt-text" id="prompt-concept">我剛讀完這幾頁課本並把書蓋上，上面附上我的課本照片，以及我的手寫草稿照片（或下方打字／用語音講的重點）。
+如果沒看到課本照片，或草稿照片和下方重點都沒有，請先提醒我補上，先不要開始。
 不用幫我整理長篇摘要，請按順序做這三件事：
 1. 先用兩行確認你讀到我寫了哪些重點；看不清楚的字、符號或箭頭方向請直接標註「看不清楚」，不要自己猜。
 2. 對照課本抓漏：有幾個觀念講錯或漏掉關鍵前提就抓幾個（全對就直說全對，不用硬挑毛病）。漏掉的地方只告訴我課本哪個小標題或圖表編號（或引用該句前 5 個字），絕對不要直接說出我漏掉的關鍵詞、原因或結論，讓我自己翻課本打星號。
 3. 挑 1 個這幾頁裡段考常考的圖表變化、但書或例外直接問我，先別給答案。等我回答後簡短講評對不對就好，不用一直追問。
 
 我記得的重點（若已拍草稿可留空）：</pre>
+                <p class="ai-disclaimer">提醒：AI 偶爾會抓錯或看錯你的字，有出入時以課本原文為準。</p>
               </div>
             </details>
           </div>
@@ -106,45 +135,6 @@
           </div>
         </li>
       </ol>
-
-      <div class="textbook-gallery">
-        <figure class="textbook-figure">
-          <p class="example-meta">國中・高中生物｜2-2 影響光合作用速率的因子</p>
-          <img
-            src="assets/textbook-annotated.jpg"
-            width="1152"
-            height="864"
-            alt="課本標記示範照片：以原子筆標出 1～4 四個因子，再以單色淡黃螢光筆搭配 (1)、(2) 對應飽和不再上升（圖 2-6）與超過 40°C 驟降（圖 2-7）"
-            class="textbook-photo"
-            loading="lazy"
-          />
-          <figcaption class="tb-legend">紅筆標 1～4 數項目；螢光筆畫關鍵變化，有配圖時再用 (1)、(2) 對應。</figcaption>
-        </figure>
-
-        <figure class="textbook-figure">
-          <p class="example-meta">國一歷史｜3-2 清領後期開港通商</p>
-          <img
-            src="assets/textbook-history.jpg"
-            width="1152"
-            height="812"
-            alt="國一歷史課本標記示範：以原子筆標出 1～4 四個開港港口與 1～3 三大出口商品，再以單色螢光筆只畫出《天津條約》、大稻埕加工與經濟重心由南往北移動"
-            class="textbook-photo"
-            loading="lazy"
-          />
-        </figure>
-
-        <figure class="textbook-figure">
-          <p class="example-meta">國一地理｜2-3 臺灣的季風與降水</p>
-          <img
-            src="assets/textbook-geo.jpg"
-            width="1152"
-            height="812"
-            alt="國一地理課本標記示範：以原子筆標出 1 東北季風、2 西南季風，再以單色螢光筆只畫出迎風坡／背風坡差異、午後雷陣雨與颱風，並輕畫圖 2-9 迎風坡側"
-            class="textbook-photo"
-            loading="lazy"
-          />
-        </figure>
-      </div>
     </section>
 
     <!-- Section 3: Diverse Multi-Subject Examples -->
@@ -180,33 +170,50 @@
 
         <div class="example-list">
           <figure class="example-figure">
-            <p class="example-meta">國中・高中生物｜2-2 影響光合作用速率的因子（承接上方課本）</p>
-            <img
-              src="assets/example-bio.jpg"
-              width="1152"
-              height="864"
-              alt="國中・高中生物草稿示範：黑筆憑記憶列出光合作用四個因子與兩條曲線，紅筆補上漏掉的水分並修正超過 40°C 酵素失活驟降"
-              class="example-photo"
-              loading="lazy"
-            />
-            <figcaption class="example-caption">黑筆＝蓋書寫出的草稿，紅筆＝翻書對照後補漏。</figcaption>
+            <p class="example-meta">國一歷史｜3-2 清領後期開港通商（課本標記）</p>
+            <a href="assets/textbook-history.jpg" target="_blank" rel="noopener" class="photo-link">
+              <img
+                src="assets/textbook-history.jpg"
+                width="1152"
+                height="812"
+                alt="國一歷史課本標記示範：以原子筆標出 1～4 四個開港港口與 1～3 三大出口商品，再以單色螢光筆只畫出《天津條約》、大稻埕加工與經濟重心由南往北移動"
+                class="textbook-photo"
+                loading="lazy"
+              />
+            </a>
+          </figure>
+
+          <figure class="example-figure">
+            <p class="example-meta">國一地理｜2-3 臺灣的季風與降水（課本標記）</p>
+            <a href="assets/textbook-geo.jpg" target="_blank" rel="noopener" class="photo-link">
+              <img
+                src="assets/textbook-geo.jpg"
+                width="1152"
+                height="812"
+                alt="國一地理課本標記示範：以原子筆標出 1 東北季風、2 西南季風，再以單色螢光筆只畫出迎風坡／背風坡差異、午後雷陣雨與颱風，並輕畫圖 2-9 迎風坡側"
+                class="textbook-photo"
+                loading="lazy"
+              />
+            </a>
           </figure>
 
           <figure class="example-figure">
             <p class="example-meta">高中公民｜總統制 vs. 內閣制（分類與比較）</p>
-            <img
-              src="assets/example-civics.jpg"
-              width="1152"
-              height="864"
-              alt="高中公民草稿示範：手寫比較表區分總統制與內閣制，紅筆補上覆議權與副署制差異"
-              class="example-photo"
-              loading="lazy"
-            />
+            <a href="assets/example-civics.jpg" target="_blank" rel="noopener" class="photo-link">
+              <img
+                src="assets/example-civics.jpg"
+                width="1152"
+                height="864"
+                alt="高中公民草稿示範：手寫比較表區分總統制與內閣制，紅筆補上總統制的覆議權，以及內閣制的倒閣權與解散國會權"
+                class="example-photo"
+                loading="lazy"
+              />
+            </a>
           </figure>
         </div>
       </article>
 
-      <article class="example-block">
+      <article id="stem" class="example-block">
         <h3 class="block-title">數理化：先看懂例題，再遮解答算類似題</h3>
         <p class="block-intro">先看懂例題裡「題目給了什麼條件 → 先畫什麼圖、列哪個核心關係式」，再把解答蓋起來，找一題類似題親手列式並算到最後數字。</p>
 
@@ -221,6 +228,7 @@
               <button class="btn-secondary btn-copy" type="button" data-copy-target="prompt-stem">複製指令</button>
             </div>
             <pre class="prompt-text" id="prompt-stem">上面附上題目照片，以及我蓋住解答自己寫的解題過程照片（或下方打字的列式想法）。
+如果沒看到題目照片，或解題過程照片和下方列式都沒有，請先提醒我補上，先不要開始。
 不用直接給我整題詳解，請按順序做這三件事：
 1. 先用兩行確認你讀到我列的已知條件、關鍵式子與算到哪裡；看不清楚的數字、符號或正負號請直接標註「看不清楚」，不要自己猜。
 2. 分兩種情況幫我看：
@@ -236,14 +244,16 @@
         <div class="example-list">
           <figure class="example-figure">
             <p class="example-meta">高中物理｜粗糙斜面加速下滑</p>
-            <img
-              src="assets/example-physics.jpg"
-              width="1152"
-              height="864"
-              alt="高中物理草稿示範：黑筆畫出粗糙斜面受力圖並算出加速度 a = 4 m/s²，紅筆寫上改成恰開始下滑時的 μs 變形"
-              class="example-photo"
-              loading="lazy"
-            />
+            <a href="assets/example-physics.jpg" target="_blank" rel="noopener" class="photo-link">
+              <img
+                src="assets/example-physics.jpg"
+                width="1152"
+                height="864"
+                alt="高中物理草稿示範：粗糙斜面 37°（g = 10）受力圖與加速度計算，紅筆寫上改成恰開始下滑時的 μs 變形"
+                class="example-photo"
+                loading="lazy"
+              />
+            </a>
             <figcaption class="example-caption">黑筆＝遮解答算到底，紅筆＝算完多想一句變形或陷阱。</figcaption>
           </figure>
         </div>
@@ -257,21 +267,21 @@
 
       <ol class="check-list">
         <li class="check-item">
-          <span class="check-num" aria-hidden="true">01</span>
+          <span class="check-num" aria-hidden="true">①</span>
           <div>
             <strong>對數字跟主幹：少講一個、寫反因果都不算過</strong>
             <p>對照剛才標的數字，少講一項、順序因果寫反、或專有名詞講不出來，都直接打星號補測，別安慰自己「意思差不多」。</p>
           </div>
         </li>
         <li class="check-item">
-          <span class="check-num" aria-hidden="true">02</span>
+          <span class="check-num" aria-hidden="true">②</span>
           <div>
             <strong>對轉折詞跟前提：畫線的條件講出來了嗎？</strong>
             <p>課本裡帶「但、僅在、除了⋯之外」的條件跟例外，幾乎都是段考最常失分的地方。</p>
           </div>
         </li>
         <li class="check-item">
-          <span class="check-num" aria-hidden="true">03</span>
+          <span class="check-num" aria-hidden="true">③</span>
           <div>
             <strong>對圖表跟旁邊小字：遮住說明講得出關鍵變化嗎？</strong>
             <p>配圖的橫縱軸、曲線變化、構造位置跟旁邊的補充小字，最容易被略過。</p>
@@ -287,6 +297,7 @@
 
   <footer class="colophon page-container">
     <p>讀書輔助輪 Training Wheels — 練到自己看課本就知道該抓哪些條件跟例外時，就可以把這個網頁關掉了。</p>
+    <p class="colophon-meta"><a href="https://github.com/pp1457/training-wheels" target="_blank" rel="noopener">GitHub</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.zh_TW" target="_blank" rel="noopener">CC BY 4.0</a> 開源分享</p>
   </footer>
 
   <script src="app.js"></script>
