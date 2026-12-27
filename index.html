@@ -4,114 +4,289 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>讀書輔助輪｜Training Wheels</title>
-  <meta name="description" content="蓋上課本講得出來，才算搞懂。讀完四頁開口講 90 秒，馬上知道哪裡還卡關。" />
+  <meta name="description" content="明明讀過課本，拿到考卷卻還是不會？讀完一小節蓋上書測一次，隔幾天看標題再回想一遍，抓出真正沒懂的地方。" />
   <meta property="og:title" content="讀書輔助輪｜Training Wheels" />
-  <meta property="og:description" content="蓋上課本講得出來，才算搞懂。" />
+  <meta property="og:description" content="明明讀過課本，拿到考卷卻還是不會？讀完一小節蓋上書測一次，隔幾天看標題再回想一遍，抓出真正沒懂的地方。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pp1457.github.io/training-wheels/" />
+  <meta property="og:image" content="https://pp1457.github.io/training-wheels/assets/textbook-annotated.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FAF9F5' stroke='%23E4E1D6' stroke-width='4'/%3E%3Cline x1='18' y1='22' x2='46' y2='22' stroke='%231C1B18' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='18' y1='34' x2='38' y2='34' stroke='%232F5D50' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='42' r='6' fill='%23B54932'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <main class="page-container">
-    <!-- Section 1: Asymmetric Hero -->
-    <section id="hero" class="section hero-grid" aria-labelledby="hero-title">
+    <!-- Section 1: Hero -->
+    <section id="hero" class="section" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">蓋上課本講得出來，才算搞懂</h1>
+        <h1 id="hero-title">明明讀過課本，拿到考卷卻還是不會？</h1>
         <p class="hero-desc">
-          畫滿螢光筆看得很順，通常只是眼熟而已。讀完四頁先把書蓋起來，開口講 90 秒，馬上知道哪裡還沒搞懂。
+          盯著課本覺得順，通常只是「眼熟」，不代表真的讀進去了。讀完幾頁先把書蓋上，自己寫或講得出來的才算懂；隔幾天重翻課本前再回想一遍，才會真正記到考場上。
         </p>
-        <button id="hero-cta" class="btn-primary" type="button">試講 90 秒</button>
-      </div>
-
-      <div class="recorder-card" id="recorder-card" aria-label="90 秒口述計時與錄音">
-        <div class="rec-status-row">
-          <span class="rec-dot" id="rec-dot" aria-hidden="true"></span>
-          <span class="rec-status" id="rec-status">先把課本蓋上，準備好就開始</span>
-        </div>
-
-        <div class="rec-timer" id="rec-timer" aria-live="polite">01:30</div>
-
-        <canvas id="waveform-canvas" width="320" height="44" aria-label="錄音音量波形"></canvas>
-
-        <button id="btn-record" class="btn-record" type="button">開始錄音</button>
-
-        <div class="rec-after" id="rec-after" hidden>
-          <audio id="rec-audio" hidden></audio>
-          <div class="rec-actions">
-            <button id="btn-play" class="text-action" type="button">重聽錄音</button>
-            <a id="btn-download" class="text-action" download="blind-recall-90s.webm" hidden>存成音檔</a>
-            <button id="btn-copy-prompt" class="text-action" type="button">複製對答案指令</button>
-            <button id="btn-reset" class="text-action" type="button">重來一次</button>
-          </div>
-          <p id="rec-hint" class="rec-hint" role="status" aria-live="polite"></p>
-        </div>
+        <p class="scope-note">
+          適用科目：生物、歷史、地理、公民、地科、數學、物理、化學。
+        </p>
       </div>
     </section>
 
-    <!-- Section 2: 1-2-3 Vertical Timeline -->
-    <section id="workflow" class="section" aria-labelledby="workflow-title">
-      <h2 id="workflow-title">三個步驟就夠了</h2>
+    <!-- Section 2: 4 Steps -->
+    <section id="steps" class="section" aria-labelledby="steps-title">
+      <h2 id="steps-title">四個步驟</h2>
+      <p class="section-intro">底下先用課文多的科目示範；數學、物理、化學直接看後面的「看懂例題 → 遮解答算類似題」。</p>
       <ol class="timeline">
         <li class="timeline-item">
           <span class="timeline-num" aria-hidden="true">01</span>
           <div class="timeline-body">
-            <h3 class="timeline-title">讀完四頁課本，先別動筆抄</h3>
-            <p class="timeline-desc">手機放旁邊，專心把一小節看完。邊看邊抄只是在練字，腦袋根本沒在記。</p>
+            <h3 class="timeline-title">讀一小節（約 2～4 頁），順手標出 1、2、3、4 跟重點</h3>
+            <p class="timeline-desc">順著課本原本的小標題讀。並列名詞、原因或步驟用筆畫線標上 1、2、3、4；把「但、僅在、除了⋯之外」這類條件句，還有配圖的關鍵變化，用單色螢光筆畫出來。</p>
+            <details class="prompt-drawer">
+              <summary class="prompt-drawer-summary">
+                <span class="prompt-drawer-label">剛開始不知道怎麼標？請 AI 幫你抓重點</span>
+                <span class="prompt-drawer-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="prompt-drawer-body">
+                <div class="prompt-drawer-bar">
+                  <p class="prompt-sub">拍下課本內頁傳給 ChatGPT 或 Gemini，貼上這段：</p>
+                  <button class="btn-secondary btn-copy" type="button" data-copy-target="prompt-mark">複製指令</button>
+                </div>
+                <pre class="prompt-text" id="prompt-mark">上面是我拍的課本內頁。不要幫我寫懶人包摘要，我想自己動手標重點、練到以後看得出來。
+看不清楚的字或圖表請直接標註「看不清楚」，不要自己猜。
+
+請先看這頁有沒有畫過記號：
+- 如果還是空白的，直接用條列告訴我：
+  1. 哪些連續並列名詞、原因或步驟要標 1、2、3、4（列出原詞就好）。
+  2. 哪幾句轉折條件、例外或關鍵因果值得用單色螢光筆畫出來（只引用原句開頭前 5 個字讓我找得到位置，不要整段重抄）。
+  3. 旁邊的配圖或小字補充，哪個轉折點或重點容易被漏掉。
+- 如果我已經自己畫過重點，只簡短告訴我兩件事：哪裡多畫了不重要的細節、哪裡漏標了前提或配圖重點。</pre>
+              </div>
+            </details>
           </div>
         </li>
         <li class="timeline-item">
           <span class="timeline-num" aria-hidden="true">02</span>
           <div class="timeline-body">
-            <h3 class="timeline-title">蓋上書，開口講 90 秒</h3>
-            <p class="timeline-desc">當作在教隔壁同學，把剛才那四頁在幹嘛講出來。中途卡關先硬想十秒，別馬上翻書。</p>
+            <h3 class="timeline-title">蓋上課本，數著剛標的數字倒出來</h3>
+            <p class="timeline-desc">只看小節標題，在計算紙亂畫或開口講一遍。剛剛標了 4 個卻只講出 3 個，馬上就知道漏了 1 個；卡關先硬想十秒、猜猜看，真的忘了就標個 [?]。</p>
           </div>
         </li>
         <li class="timeline-item">
           <span class="timeline-num" aria-hidden="true">03</span>
           <div class="timeline-body">
-            <h3 class="timeline-title">翻開課本，只補漏講那幾句</h3>
-            <p class="timeline-desc">重聽剛才卡關那段，或拍課本請 AI 幫忙抓漏。把少講的前提跟常考例外補在書角就收工。</p>
+            <h3 class="timeline-title">翻開課本對答案，只針對漏掉的段落補測（最多 2 次）</h3>
+            <p class="timeline-desc">這一步確認有沒有「讀進去」。對照剛標的數字跟畫線處，把想反或漏掉的重點在課本打個星號（草稿對完就能丟）。還有遺漏就重看那幾段再蓋書試一次；同一節最多補測 2 次，還是漏的留給隔天再抓。</p>
+            <details class="prompt-drawer">
+              <summary class="prompt-drawer-summary">
+                <span class="prompt-drawer-label">怕自己對答案放水？請 AI 幫你抓漏（觀念科）</span>
+                <span class="prompt-drawer-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="prompt-drawer-body">
+                <div class="prompt-drawer-bar">
+                  <p class="prompt-sub">拍課本跟草稿（懶得動筆也能只拍課本、直接打字或語音講）傳給 ChatGPT 或 Gemini：</p>
+                  <button class="btn-secondary btn-copy" type="button" data-copy-target="prompt-concept">複製指令</button>
+                </div>
+                <pre class="prompt-text" id="prompt-concept">我剛讀完這幾頁課本並把書蓋上，上面附上我的課本照片，以及我的手寫草稿照片（或下方打字／用語音講的重點）。
+不用幫我整理長篇摘要，請按順序做這三件事：
+1. 先用兩行確認你讀到我寫了哪些重點；看不清楚的字、符號或箭頭方向請直接標註「看不清楚」，不要自己猜。
+2. 對照課本抓漏：有幾個觀念講錯或漏掉關鍵前提就抓幾個（全對就直說全對，不用硬挑毛病）。漏掉的地方只告訴我課本哪個小標題或圖表編號（或引用該句前 5 個字），絕對不要直接說出我漏掉的關鍵詞、原因或結論，讓我自己翻課本打星號。
+3. 挑 1 個這幾頁裡段考常考的圖表變化、但書或例外直接問我，先別給答案。等我回答後簡短講評對不對就好，不用一直追問。
+
+我記得的重點（若已拍草稿可留空）：</pre>
+              </div>
+            </details>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-num" aria-hidden="true">04</span>
+          <div class="timeline-body">
+            <h3 class="timeline-title">隔幾天與考前：遮住內文，看標題回想 30 秒</h3>
+            <p class="timeline-desc">只讀一次過一週還是會忘，這一步才是「記起來」。隔 1～3 天跟考前一週重翻課本時，先用手遮住內文（或看目錄），只看小節標題講出重點，卡住的那段才停下來細看。數理化則改抽綜合題，遮住章節名練「第一時間選對解法」。</p>
           </div>
         </li>
       </ol>
+
+      <div class="textbook-gallery">
+        <figure class="textbook-figure">
+          <p class="example-meta">國中・高中生物｜2-2 影響光合作用速率的因子</p>
+          <img
+            src="assets/textbook-annotated.jpg"
+            width="1152"
+            height="864"
+            alt="課本標記示範照片：以原子筆標出 1～4 四個因子，再以單色淡黃螢光筆搭配 (1)、(2) 對應飽和不再上升（圖 2-6）與超過 40°C 驟降（圖 2-7）"
+            class="textbook-photo"
+            loading="lazy"
+          />
+          <figcaption class="tb-legend">紅筆標 1～4 數項目；螢光筆畫關鍵變化，有配圖時再用 (1)、(2) 對應。</figcaption>
+        </figure>
+
+        <figure class="textbook-figure">
+          <p class="example-meta">國一歷史｜3-2 清領後期開港通商</p>
+          <img
+            src="assets/textbook-history.jpg"
+            width="1152"
+            height="812"
+            alt="國一歷史課本標記示範：以原子筆標出 1～4 四個開港港口與 1～3 三大出口商品，再以單色螢光筆只畫出《天津條約》、大稻埕加工與經濟重心由南往北移動"
+            class="textbook-photo"
+            loading="lazy"
+          />
+        </figure>
+
+        <figure class="textbook-figure">
+          <p class="example-meta">國一地理｜2-3 臺灣的季風與降水</p>
+          <img
+            src="assets/textbook-geo.jpg"
+            width="1152"
+            height="812"
+            alt="國一地理課本標記示範：以原子筆標出 1 東北季風、2 西南季風，再以單色螢光筆只畫出迎風坡／背風坡差異、午後雷陣雨與颱風，並輕畫圖 2-9 迎風坡側"
+            class="textbook-photo"
+            loading="lazy"
+          />
+        </figure>
+      </div>
     </section>
 
-    <!-- Section 3: Clean Comparison -->
-    <section id="preview" class="section section-last" aria-labelledby="preview-title">
-      <div class="preview-head">
-        <h2 id="preview-title">講完怎麼抓漏</h2>
-        <div class="subject-switch" role="tablist" aria-label="預覽科目">
-          <button type="button" class="subject-tab is-active" data-sample="bio" role="tab" aria-selected="true">高中生物</button>
-          <span class="divider-slash" aria-hidden="true">/</span>
-          <button type="button" class="subject-tab" data-sample="phys" role="tab" aria-selected="false">高中物理</button>
-        </div>
-      </div>
+    <!-- Section 3: Diverse Multi-Subject Examples -->
+    <section id="examples" class="section" aria-labelledby="examples-title">
+      <h2 id="examples-title">不同科目怎麼寫</h2>
 
-      <div class="exam-sheet" aria-live="polite">
-        <div class="sheet-col">
-          <p class="sheet-label">你蓋上書講了這些</p>
-          <p class="sheet-transcript" id="sample-transcript"></p>
+      <article class="example-block">
+        <h3 class="block-title">觀念科：照課本結構選寫法</h3>
+        <p class="block-intro">生物、歷史、地理、公民、地科的課本，大多離不開這四種寫法；同一小節常會混用，看那頁長什麼樣就怎麼畫：</p>
+
+        <div class="structure-grid">
+          <div class="structure-item">
+            <strong>因果與流程</strong>
+            <span class="structure-ex">歷史演變、生物代謝</span>
+            <p>畫箭頭，在箭頭上寫清楚觸發條件。</p>
+          </div>
+          <div class="structure-item">
+            <strong>分類與比較</strong>
+            <span class="structure-ex">制度對比、細胞分裂</span>
+            <p>畫十字表格，把差異直接並排對照。</p>
+          </div>
+          <div class="structure-item">
+            <strong>定律與規則</strong>
+            <span class="structure-ex">遺傳法則、法律原則</span>
+            <p>寫下核心一句話、成立前提與例外。</p>
+          </div>
+          <div class="structure-item">
+            <strong>構造與曲線圖</strong>
+            <span class="structure-ex">地科剖面、反應曲線</span>
+            <p>畫簡圖，標出相對位置、座標軸與轉折點。</p>
+          </div>
         </div>
 
-        <div class="sheet-col sheet-feedback">
-          <div class="feedback-item">
-            <p class="sheet-label">抓出 1 個觀念盲點</p>
-            <p class="sheet-note" id="sample-blindspot"></p>
-          </div>
-          <div class="feedback-item">
-            <p class="sheet-label">追問 1 題段考常考例外</p>
-            <p class="sheet-note" id="sample-exception"></p>
-          </div>
+        <div class="example-list">
+          <figure class="example-figure">
+            <p class="example-meta">國中・高中生物｜2-2 影響光合作用速率的因子（承接上方課本）</p>
+            <img
+              src="assets/example-bio.jpg"
+              width="1152"
+              height="864"
+              alt="國中・高中生物草稿示範：黑筆憑記憶列出光合作用四個因子與兩條曲線，紅筆補上漏掉的水分並修正超過 40°C 酵素失活驟降"
+              class="example-photo"
+              loading="lazy"
+            />
+            <figcaption class="example-caption">黑筆＝蓋書寫出的草稿，紅筆＝翻書對照後補漏。</figcaption>
+          </figure>
+
+          <figure class="example-figure">
+            <p class="example-meta">高中公民｜總統制 vs. 內閣制（分類與比較）</p>
+            <img
+              src="assets/example-civics.jpg"
+              width="1152"
+              height="864"
+              alt="高中公民草稿示範：手寫比較表區分總統制與內閣制，紅筆補上覆議權與副署制差異"
+              class="example-photo"
+              loading="lazy"
+            />
+          </figure>
         </div>
-      </div>
+      </article>
+
+      <article class="example-block">
+        <h3 class="block-title">數理化：先看懂例題，再遮解答算類似題</h3>
+        <p class="block-intro">先看懂例題裡「題目給了什麼條件 → 先畫什麼圖、列哪個核心關係式」，再把解答蓋起來，找一題類似題親手列式並算到最後數字。</p>
+
+        <details class="prompt-drawer prompt-drawer-block">
+          <summary class="prompt-drawer-summary">
+            <span class="prompt-drawer-label">算到卡住或想確認算式？請 AI 幫你看（數理化）</span>
+            <span class="prompt-drawer-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="prompt-drawer-body">
+            <div class="prompt-drawer-bar">
+              <p class="prompt-sub">拍題目跟自己的解題過程傳給 ChatGPT 或 Gemini：</p>
+              <button class="btn-secondary btn-copy" type="button" data-copy-target="prompt-stem">複製指令</button>
+            </div>
+            <pre class="prompt-text" id="prompt-stem">上面附上題目照片，以及我蓋住解答自己寫的解題過程照片（或下方打字的列式想法）。
+不用直接給我整題詳解，請按順序做這三件事：
+1. 先用兩行確認你讀到我列的已知條件、關鍵式子與算到哪裡；看不清楚的數字、符號或正負號請直接標註「看不清楚」，不要自己猜。
+2. 分兩種情況幫我看：
+   - 算到一半卡住：只提示下一步「該把題目哪句話翻成什麼條件或式子」，讓我自己算完，先別給答案。
+   - 已經算完：檢查有沒有漏掉隱含前提、少列方程式、單位換算或化簡正負號出錯（全對就直說全對）。
+3. 只在「我已經完全算對」的情況下，才把題目的某個條件改掉（例如光滑改粗糙、等速改加速），問我原本哪一條式子要怎麼改，先別給答案。如果我還卡住或有算錯，先別出這題。我答完後簡短講對不對就好，不用一直追問。
+
+我的列式想法（若已拍解題過程可留空）：</pre>
+            <p class="ai-disclaimer">提醒：數理化計算 AI 偶爾會看錯正負號或算錯，最後務必對照課本或詳解。</p>
+          </div>
+        </details>
+
+        <div class="example-list">
+          <figure class="example-figure">
+            <p class="example-meta">高中物理｜粗糙斜面加速下滑</p>
+            <img
+              src="assets/example-physics.jpg"
+              width="1152"
+              height="864"
+              alt="高中物理草稿示範：黑筆畫出粗糙斜面受力圖並算出加速度 a = 4 m/s²，紅筆寫上改成恰開始下滑時的 μs 變形"
+              class="example-photo"
+              loading="lazy"
+            />
+            <figcaption class="example-caption">黑筆＝遮解答算到底，紅筆＝算完多想一句變形或陷阱。</figcaption>
+          </figure>
+        </div>
+      </article>
     </section>
+
+    <!-- Section 4: Self-Check -->
+    <section id="self-check" class="section section-last" aria-labelledby="self-check-title">
+      <h2 id="self-check-title">翻書對答案時，怎麼檢查才不會放水</h2>
+      <p class="section-intro">自己對答案最容易瞄一眼覺得「差不多對了」就過關。打開課本時固定照這三點核對：</p>
+
+      <ol class="check-list">
+        <li class="check-item">
+          <span class="check-num" aria-hidden="true">01</span>
+          <div>
+            <strong>對數字跟主幹：少講一個、寫反因果都不算過</strong>
+            <p>對照剛才標的數字，少講一項、順序因果寫反、或專有名詞講不出來，都直接打星號補測，別安慰自己「意思差不多」。</p>
+          </div>
+        </li>
+        <li class="check-item">
+          <span class="check-num" aria-hidden="true">02</span>
+          <div>
+            <strong>對轉折詞跟前提：畫線的條件講出來了嗎？</strong>
+            <p>課本裡帶「但、僅在、除了⋯之外」的條件跟例外，幾乎都是段考最常失分的地方。</p>
+          </div>
+        </li>
+        <li class="check-item">
+          <span class="check-num" aria-hidden="true">03</span>
+          <div>
+            <strong>對圖表跟旁邊小字：遮住說明講得出關鍵變化嗎？</strong>
+            <p>配圖的橫縱軸、曲線變化、構造位置跟旁邊的補充小字，最容易被略過。</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="peer-tip">想衝高分的話，把「連配圖跟旁邊小字都能用自己的話講出來」留到考前第二輪（步驟 04）再追求，第一輪不用逼自己背到卡死。</p>
+      <p class="peer-tip peer-tip-spaced">和同學一起讀時，也可以直接把草稿給對方，請他翻著課本挑一個你漏掉的角落考你兩分鐘。</p>
+    </section>
+    <span class="sr-only" id="copy-live" aria-live="polite"></span>
   </main>
 
   <footer class="colophon page-container">
-    <p>讀書輔助輪 Training Wheels — 練到看書自己抓得出重點，就把這個網頁關掉。</p>
+    <p>讀書輔助輪 Training Wheels — 練到自己看課本就知道該抓哪些條件跟例外時，就可以把這個網頁關掉了。</p>
   </footer>
 
   <script src="app.js"></script>
